@@ -1,0 +1,186 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", "Baloo 2", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, sans-serif;
+
+  --color-fuchsia-shoujo: #ff1e9c;
+  --color-fuchsia-deep: #d6009c;
+  --color-pink-candy: #ffb6e6;
+  --color-pink-pastel: #ffe1f4;
+  --color-yellow-pop: #fff23d;
+  --color-yellow-soft: #fff9c4;
+  --color-cyan-pop: #5ce1f2;
+  --color-cyan-deep: #00c2e0;
+  --color-lavender: #e4d4ff;
+  --color-ink: #17101c;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer utilities {
+  /* Fondo general: gradiente pastel suave + puntitos finitos (halftone) */
+  .bg-halftone-soft {
+    background-color: #fff7fc;
+    background-image:
+      radial-gradient(#ffb6e6aa 1.4px, transparent 1.4px),
+      linear-gradient(135deg, #fff7fc 0%, #ffe9f6 45%, #eaf9ff 100%);
+    background-size:
+      18px 18px,
+      100% 100%;
+  }
+
+  /* Fondo tipo cuaderno: cuadricula fina y clarita */
+  .bg-notebook-grid {
+    background-color: #fffdf7;
+    background-image:
+      linear-gradient(#ffd1ec55 1px, transparent 1px),
+      linear-gradient(90deg, #ffd1ec55 1px, transparent 1px),
+      linear-gradient(135deg, #fffdf7 0%, #fff2fa 100%);
+    background-size:
+      20px 20px,
+      20px 20px,
+      100% 100%;
+  }
+
+  /* Franjas diagonales de energia, como el fondo de tapa de revista */
+  .bg-diagonal-pop {
+    background-color: var(--color-cyan-pop);
+    background-image: repeating-linear-gradient(
+      -20deg,
+      #ffffff33 0px,
+      #ffffff33 26px,
+      transparent 26px,
+      transparent 52px
+    );
+  }
+
+  /* --- Sistema "sticker" neo-brutalista --- */
+  .sticker {
+    border-width: 4px;
+    border-style: solid;
+    border-color: black;
+    border-radius: 1.25rem;
+    background-color: white;
+    box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1);
+  }
+
+  .sticker-sm {
+    border-width: 3px;
+    border-style: solid;
+    border-color: black;
+    border-radius: 1rem;
+    background-color: white;
+    box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 1);
+  }
+
+  .sticker-pink {
+    box-shadow: 6px 6px 0px 0px var(--color-fuchsia-deep);
+  }
+
+  .sticker-pink-sm {
+    box-shadow: 3px 3px 0px 0px var(--color-fuchsia-deep);
+  }
+
+  .sticker-press {
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  .sticker-press:hover {
+    transform: translate(-2px, -3px) rotate(-1deg);
+  }
+
+  .sticker-press:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0px 0px rgba(0, 0, 0, 1);
+  }
+
+  /* Contorno grueso de texto, para titulos gigantes */
+  .text-stroke {
+    -webkit-text-stroke: 3px black;
+    paint-order: stroke fill;
+  }
+
+  .text-stroke-sm {
+    -webkit-text-stroke: 1.5px black;
+    paint-order: stroke fill;
+  }
+
+  /* Brillo tipo neon detras del titulo del Hero */
+  .text-glow-pink {
+    filter: drop-shadow(0 0 10px #ff1e9caa) drop-shadow(0 0 22px #ff8fd9aa)
+      drop-shadow(6px 6px 0px rgba(0, 0, 0, 0.85));
+  }
+
+  @keyframes sparkle-spin {
+    from {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.25);
+    }
+    to {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+
+  @keyframes float-slow {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-14px) rotate(6deg);
+    }
+  }
+
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-4deg);
+    }
+    50% {
+      transform: rotate(4deg);
+    }
+  }
+
+  @keyframes pop-in {
+    0% {
+      transform: scale(0.85) rotate(-6deg);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1) rotate(var(--pop-rotate, -3deg));
+      opacity: 1;
+    }
+  }
+
+  .animate-sparkle-spin {
+    animation: sparkle-spin 3.5s ease-in-out infinite;
+  }
+
+  .animate-float-slow {
+    animation: float-slow 4.5s ease-in-out infinite;
+  }
+
+  .animate-wiggle {
+    animation: wiggle 1.8s ease-in-out infinite;
+  }
+
+  .animate-pop-in {
+    animation: pop-in 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+}
